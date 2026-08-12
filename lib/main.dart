@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import 'engine/stub_engine.dart';
+import 'engine/breaklab_detection_engine.dart';
 import 'features/home/home_screen.dart';
 import 'features/measure/measure_controller.dart';
 import 'features/measure/phone_placement_screen.dart';
@@ -27,9 +27,7 @@ void main() async {
     BreakLabApp(
       controller: MeasureController(
         db: db,
-        // Swapped for the ported, frozen tester engine once timing is dialed
-        // in. Until then no fake speeds: the stub grades everything Unreliable.
-        engine: StubEngine(),
+        engine: const BreakLabDetectionEngine(),
         recorder: RecorderAdapter(PcmWavRecorder()),
         tempDirectoryPath: temp.path,
         entitlements: store,
